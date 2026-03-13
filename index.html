@@ -1,0 +1,3947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAME ON – Next Level Gaming</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="images/favicon.svg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ===== CSS VARIABLES - THEMES ===== */
+    :root {
+      --bg-primary: #020b18;
+      --bg-secondary: #041528;
+      --bg-card: #061d35;
+      --bg-card2: #071f38;
+      --accent1: #00aaff;
+      --accent2: #0066cc;
+      --accent3: #66ccff;
+      --accent-glow: rgba(0, 170, 255, 0.3);
+      --neon: #00d4ff;
+      --neon2: #0088ff;
+      --sky: #87ceeb;
+      --text-primary: #e8f4ff;
+      --text-secondary: #7ab8d9;
+      --text-muted: #4a7a99;
+      --border: rgba(0, 170, 255, 0.2);
+      --border-bright: rgba(0, 170, 255, 0.6);
+      --gradient-hero: linear-gradient(135deg, #020b18 0%, #041e3a 50%, #020b18 100%);
+      --gradient-card: linear-gradient(145deg, #061d35, #041528);
+      --gradient-btn: linear-gradient(135deg, #0066cc, #00aaff);
+      --shadow-neon: 0 0 20px rgba(0, 170, 255, 0.4), 0 0 60px rgba(0, 170, 255, 0.1);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+      --font-display: 'Orbitron', monospace;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-mono: 'Share Tech Mono', monospace;
+    }
+
+    .theme-gold {
+      --bg-primary: #0a0800;
+      --bg-secondary: #120f00;
+      --bg-card: #1a1400;
+      --bg-card2: #1e1800;
+      --accent1: #d4a017;
+      --accent2: #b8860b;
+      --accent3: #ffd700;
+      --accent-glow: rgba(212, 160, 23, 0.3);
+      --neon: #ffd700;
+      --neon2: #d4a017;
+      --sky: #f0c040;
+      --text-primary: #fff8e8;
+      --text-secondary: #c8a857;
+      --text-muted: #7a6030;
+      --border: rgba(212, 160, 23, 0.2);
+      --border-bright: rgba(212, 160, 23, 0.6);
+      --gradient-hero: linear-gradient(135deg, #0a0800 0%, #1e1600 50%, #0a0800 100%);
+      --gradient-card: linear-gradient(145deg, #1a1400, #120f00);
+      --gradient-btn: linear-gradient(135deg, #b8860b, #ffd700);
+      --shadow-neon: 0 0 20px rgba(212, 160, 23, 0.4), 0 0 60px rgba(212, 160, 23, 0.1);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .theme-red {
+      --bg-primary: #0a0000;
+      --bg-secondary: #130000;
+      --bg-card: #1c0000;
+      --bg-card2: #200000;
+      --accent1: #ff0026;
+      --accent2: #cc0022;
+      --accent3: #ff6680;
+      --accent-glow: rgba(255, 34, 68, 0.3);
+      --neon: #ff2244;
+      --neon2: #cc0022;
+      --sky: #ff8899;
+      --text-primary: #fff0f2;
+      --text-secondary: #d97080;
+      --text-muted: #7a3040;
+      --border: rgba(255, 34, 68, 0.2);
+      --border-bright: rgba(255, 34, 68, 0.6);
+      --gradient-hero: linear-gradient(135deg, #0a0000 0%, #200005 50%, #0a0000 100%);
+      --gradient-card: linear-gradient(145deg, #1c0000, #130000);
+      --gradient-btn: linear-gradient(135deg, #cc0022, #ff2244);
+      --shadow-neon: 0 0 20px rgba(255, 34, 68, 0.4), 0 0 60px rgba(255, 34, 68, 0.1);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: all 0.4s ease;
+    }
+
+    /* ===== ANIMATED BG ===== */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.4;
+      animation: gridPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+
+      0%,
+      100% {
+        opacity: 0.3
+      }
+
+      50% {
+        opacity: 0.5
+      }
+    }
+
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      left: -100px;
+      background: var(--accent-glow);
+      animation-delay: 0s;
+    }
+
+    .orb2 {
+      width: 300px;
+      height: 300px;
+      top: 50%;
+      right: -100px;
+      background: var(--accent-glow);
+      animation-delay: -3s;
+    }
+
+    .orb3 {
+      width: 250px;
+      height: 250px;
+      bottom: -50px;
+      left: 30%;
+      background: var(--accent-glow);
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-30px) scale(1.1)
+      }
+    }
+
+    /* ===== CONTENT WRAPPER ===== */
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(2, 11, 24, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s;
+    }
+
+    .theme-gold nav {
+      background: rgba(10, 8, 0, 0.85);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent1);
+      text-shadow: var(--shadow-neon);
+      letter-spacing: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .logo span {
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent1);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent1);
+      color: var(--accent1);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent1);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 24px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--gradient-btn);
+      color: #000;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent1);
+      border: 1px solid var(--accent1);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent1);
+      color: #000;
+    }
+
+    .btn-sm {
+      padding: 7px 16px;
+      font-size: 0.7rem;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #cc0000, #ff3333);
+      color: white;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #006600, #00aa00);
+      color: white;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      background: var(--gradient-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      animation: heroFade 1s ease forwards;
+    }
+
+    @keyframes heroFade {
+      from {
+        opacity: 0;
+        transform: translateY(40px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--accent1);
+      border: 1px solid var(--accent1);
+      padding: 6px 20px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 var(--accent-glow)
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px transparent
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text-primary);
+      letter-spacing: 6px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent1);
+      text-shadow: var(--shadow-neon);
+      display: block;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--text-secondary);
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent1);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent1);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 3px;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gradient-btn);
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== CONSOLES SECTION ===== */
+    .consoles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .console-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .console-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .console-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-neon);
+    }
+
+    .console-card:hover::before {
+      opacity: 1;
+    }
+
+    .console-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .console-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .console-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent1);
+      background: rgba(0, 170, 255, 0.1);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .theme-gold .console-tag {
+      background: rgba(212, 160, 23, 0.1);
+    }
+
+    .console-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .console-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .spec-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .spec-value {
+      font-size: 0.85rem;
+      color: var(--accent3);
+      font-weight: 600;
+    }
+
+    .availability-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .avail-open {
+      background: rgba(0, 170, 0, 0.2);
+      color: #00cc00;
+      border: 1px solid #00660044;
+    }
+
+    .avail-coming {
+      background: rgba(212, 160, 23, 0.2);
+      color: var(--accent3);
+      border: 1px solid var(--border);
+    }
+
+    /* DRIVING SIM SPECIAL CARD */
+    .sim-card {
+      grid-column: 1/-1;
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 100, 50, 0.1) 100%);
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .sim-icon {
+      font-size: 4rem;
+      flex-shrink: 0;
+    }
+
+    .sim-info {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sim-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: #00cc88;
+      border: 1px solid #00cc8844;
+      background: rgba(0, 204, 136, 0.1);
+      padding: 4px 12px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .price-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+      box-shadow: var(--shadow-neon);
+    }
+
+    .price-card.featured {
+      border-color: var(--accent1);
+    }
+
+    .price-card.featured::after {
+      content: 'POPULAR';
+      position: absolute;
+      top: 16px;
+      right: -24px;
+      background: var(--gradient-btn);
+      color: #000;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 4px 30px;
+      transform: rotate(45deg);
+      letter-spacing: 2px;
+    }
+
+    .players-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .price-main {
+      font-family: var(--font-display);
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent1);
+    }
+
+    .price-per {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .price-breakdown {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .price-row .label {
+      color: var(--text-muted);
+    }
+
+    .price-row .val {
+      color: var(--accent3);
+      font-weight: 600;
+    }
+
+    /* ===== BOOKING SECTION ===== */
+    .booking-wrapper {
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .booking-steps {
+      display: flex;
+      gap: 0;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .booking-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 auto 8px;
+      transition: all 0.3s;
+    }
+
+    .step.active .step-num {
+      border-color: var(--accent1);
+      color: var(--accent1);
+      background: rgba(0, 170, 255, 0.1);
+      box-shadow: var(--shadow-neon);
+    }
+
+    .step.done .step-num {
+      background: var(--accent1);
+      color: #000;
+      border-color: var(--accent1);
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .step.active .step-label {
+      color: var(--accent1);
+    }
+
+    /* Form styles */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1/-1;
+    }
+
+    label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent1);
+      letter-spacing: 2px;
+    }
+
+    input,
+    select,
+    textarea {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.3s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent1);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    select option {
+      background: var(--bg-primary);
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .slot-btn {
+      padding: 10px 8px;
+      text-align: center;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .slot-btn:hover {
+      border-color: var(--accent1);
+      color: var(--accent1);
+    }
+
+    .slot-btn.selected {
+      background: var(--accent1);
+      color: #000;
+      border-color: var(--accent1);
+      font-weight: 700;
+    }
+
+    .slot-btn.booked {
+      background: rgba(255, 0, 0, 0.1);
+      border-color: #cc000044;
+      color: #cc0000;
+      cursor: not-allowed;
+    }
+
+    .slot-btn.booked::after {
+      content: ' ✗';
+    }
+
+    .payment-options {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .pay-opt {
+      flex: 1;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pay-opt:hover,
+    .pay-opt.selected {
+      border-color: var(--accent1);
+      background: rgba(0, 170, 255, 0.05);
+    }
+
+    .pay-opt .pay-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .pay-opt .pay-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-gold .pay-opt:hover,
+    .theme-gold .pay-opt.selected {
+      background: rgba(212, 160, 23, 0.05);
+    }
+
+    .booking-summary {
+      background: rgba(0, 170, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .theme-gold .booking-summary {
+      background: rgba(212, 160, 23, 0.05);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--accent1);
+      font-size: 1rem;
+    }
+
+    .summary-label {
+      color: var(--text-muted);
+    }
+
+    .summary-value {
+      color: var(--text-primary);
+    }
+
+    /* Modern Date Selector */
+    .date-selector-container {
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent1) transparent;
+    }
+
+    .date-selector-container::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .date-selector-container::-webkit-scrollbar-thumb {
+      background: var(--accent1);
+      border-radius: 2px;
+    }
+
+    .date-cards {
+      display: flex;
+      gap: 12px;
+      padding: 4px;
+    }
+
+    .date-card {
+      min-width: 90px;
+      padding: 16px 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .date-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-btn);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 0;
+    }
+
+    .date-card:hover {
+      border-color: var(--accent3);
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .date-card.selected {
+      border-color: var(--accent1);
+      box-shadow: var(--shadow-neon);
+      transform: translateY(-4px);
+    }
+
+    .date-card.selected::before {
+      opacity: 0.1;
+    }
+
+    .date-card * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .date-card .day-name {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .date-card .day-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .date-card .month-name {
+      font-size: 0.75rem;
+      color: var(--accent3);
+      font-weight: 500;
+    }
+
+    .date-card.selected .day-name {
+      color: var(--accent1);
+    }
+
+    /* Grouped Slot Selector */
+    .slot-category {
+      margin-top: 24px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Console Cards UI */
+    .console-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .console-card-select {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .console-card-select:hover {
+      border-color: var(--accent3);
+      transform: translateY(-4px);
+    }
+
+    .console-card-select.selected {
+      border-color: var(--accent1);
+      box-shadow: var(--shadow-neon);
+      transform: translateY(-4px);
+      background: rgba(0, 170, 255, 0.05);
+    }
+
+    .theme-gold .console-card-select.selected {
+      background: rgba(212, 160, 23, 0.05);
+    }
+
+    .theme-red .console-card-select.selected {
+      background: rgba(255, 34, 68, 0.05);
+    }
+
+    .console-card-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .console-card-name {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .console-card-id {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Slot Range Highlighting */
+    .slot-btn.in-range {
+      border-color: var(--accent3);
+      background: rgba(0, 170, 255, 0.1);
+    }
+
+    .theme-gold .slot-btn.in-range {
+      background: rgba(212, 160, 23, 0.1);
+    }
+
+    .theme-red .slot-btn.in-range {
+      background: rgba(255, 34, 68, 0.1);
+    }
+
+    /* Validation Styles */
+    .invalid-input {
+      border-color: #ff4444 !important;
+      box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.2) !important;
+    }
+
+    .validation-msg {
+      color: #ff4444;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+    }
+
+    /* QR Code Payment Styling */
+    .qr-container {
+      margin-top: 20px;
+      padding: 24px;
+      background: rgba(0, 170, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .theme-gold .qr-container {
+      background: rgba(212, 160, 23, 0.03);
+    }
+
+    .theme-red .qr-container {
+      background: rgba(255, 34, 68, 0.03);
+    }
+
+    .qr-image-wrapper {
+      position: relative;
+      display: inline-block;
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .upi-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      text-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .qr-image {
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-hint {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent1);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .qr-instruction {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== LIVE STATUS ===== */
+    .live-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #00cc00;
+      animation: livePulse 1.5s infinite;
+    }
+
+    @keyframes livePulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 #00cc0066
+      }
+
+      50% {
+        box-shadow: 0 0 0 8px transparent
+      }
+    }
+
+    .live-text {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: #00cc00;
+      letter-spacing: 2px;
+    }
+
+    .live-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .consoles-live {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .console-live-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .console-live-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .console-live-status {
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    .status-available {
+      color: #00cc00;
+    }
+
+    .status-occupied {
+      color: #ff6600;
+    }
+
+    .status-occupied-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .status-fill {
+      height: 100%;
+      background: var(--gradient-btn);
+      transition: width 0.5s;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow-neon);
+      animation: modalIn 0.3s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .modal-close {
+      float: right;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+    }
+
+    .modal-close:hover {
+      color: var(--accent1);
+    }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      padding: 12px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+      text-transform: uppercase;
+    }
+
+    .tab.active {
+      color: var(--accent1);
+      border-bottom-color: var(--accent1);
+    }
+
+    /* ===== ADMIN PANEL ===== */
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .admin-stat {
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .admin-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--accent1);
+      font-weight: 700;
+    }
+
+    .admin-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .bookings-table th {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--accent1);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+    }
+
+    .bookings-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .bookings-table tr:hover td {
+      background: rgba(0, 170, 255, 0.03);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 1px;
+    }
+
+    .pill-confirmed {
+      background: rgba(0, 170, 0, 0.15);
+      color: #00cc00;
+      border: 1px solid #00660033;
+    }
+
+    .pill-pending {
+      background: rgba(212, 160, 23, 0.15);
+      color: #ffd700;
+      border: 1px solid #88660033;
+    }
+
+    .pill-cancelled {
+      background: rgba(204, 0, 0, 0.15);
+      color: #ff4444;
+      border: 1px solid #660000;
+    }
+
+    /* ===== INFO SECTION ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .info-card:hover {
+      border-color: var(--border-bright);
+      transform: translateY(-4px);
+    }
+
+    .info-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .info-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .info-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .info-text a {
+      color: var(--accent1);
+      text-decoration: none;
+    }
+
+    /* ===== GAMES SLIDESHOW ===== */
+    .slideshow-wrapper {
+      position: relative;
+      width: 93%;
+      max-width: 1200px;
+      overflow: hidden;
+      background: #000;
+      margin-top: 30px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 12px;
+    }
+
+    .slideshow-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      width: 100%;
+      position: relative;
+      /* 16:9 landscape ratio — fits your photos perfectly */
+      aspect-ratio: 22/12;
+      overflow: hidden;
+      background: var(--bg-card);
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.75);
+      transition: filter 0.4s;
+    }
+
+    .slide.active img {
+      filter: brightness(0.88);
+    }
+
+    /* Fallback placeholder */
+    .slide-placeholder {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 5rem;
+      background: var(--gradient-card);
+    }
+
+    .slide-placeholder span {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--accent1);
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    /* Overlay info at bottom */
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.3) 40%, transparent 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px 60px;
+    }
+
+    .slide-platform {
+      display: inline-block;
+      background: var(--accent1);
+      color: #000;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 3px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .theme-gold .slide-platform {
+      background: var(--accent3);
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .slide-genre {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent3);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Prev / Next buttons */
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-bright);
+      color: var(--accent1);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .slide-btn:hover {
+      background: var(--accent1);
+      color: #000;
+      box-shadow: var(--shadow-neon);
+    }
+
+    .slide-prev {
+      left: 20px;
+    }
+
+    .slide-next {
+      right: 20px;
+    }
+
+    /* Dot indicators */
+    .slide-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+    }
+
+    .slide-dot.active {
+      background: var(--accent1);
+      width: 24px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-neon);
+    }
+
+    /* Counter */
+    .slide-counter {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      z-index: 10;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 2px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    @media(max-width:768px) {
+      .slide-overlay {
+        padding: 20px 24px;
+      }
+
+      .slide-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.4rem;
+      }
+
+      .slide-prev {
+        left: 10px;
+      }
+
+      .slide-next {
+        right: 10px;
+      }
+    }
+
+    /* Hero joystick icon */
+    .hero-joystick {
+      margin-bottom: 24px;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--accent1);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent1);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 14px 20px;
+      min-width: 280px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-neon);
+      animation: toastIn 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast.success {
+      border-color: #00aa0066;
+    }
+
+    .toast.error {
+      border-color: #cc000066;
+    }
+
+    @keyframes toastIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1
+      }
+    }
+
+    /* ===== SECTION BG ===== */
+    .section-alt {
+      background: var(--bg-secondary);
+    }
+
+    .section-wrapper {
+      background: var(--bg-secondary);
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent2);
+      border-radius: 3px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:768px) {
+      nav {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-wrapper {
+        padding: 24px 16px;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .booking-steps {
+        gap: 4px;
+      }
+
+      .step-label {
+        display: none;
+      }
+    }
+
+    /* utility */
+    .hidden {
+      display: none !important;
+    }
+
+    .text-accent {
+      color: var(--accent1);
+    }
+
+    .mt-16 {
+      margin-top: 16px;
+    }
+
+    .mt-24 {
+      margin-top: 24px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .fw-bold {
+      font-weight: 700;
+    }
+
+    /* ===== TICKER STRIP ===== */
+    .ticker-strip {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      z-index: 998;
+      overflow: hidden;
+      background: linear-gradient(90deg, var(--accent2) 0%, var(--accent1) 50%, var(--accent2) 100%);
+      height: 34px;
+      display: flex;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .ticker-strip::before,
+    .ticker-strip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .ticker-strip::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg-primary), transparent);
+    }
+
+    .ticker-strip::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg-primary), transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      animation: tickerScroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #000;
+      text-transform: uppercase;
+      padding: 0 6px;
+    }
+
+    .ticker-slash {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: rgba(0, 0, 0, 0.45);
+      margin: 0 8px;
+      transform: skewX(-12deg);
+    }
+
+    .ticker-word {
+      display: inline-block;
+      transform: skewX(-8deg);
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* push body content below the fixed nav + ticker — handled via existing section padding-top */
+
+    /* ===== MINIMAL GLITCH EFFECT ===== */
+    .glitch {
+      position: relative;
+      display: inline-block;
+      color: white;
+      font-weight: bold;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-card);
+      clip: rect(0, 0, 0, 0);
+      /* Hidden by default */
+    }
+
+    .glitch::before {
+      left: 1.5px;
+      text-shadow: -1px 0 var(--accent1);
+      animation: glitch-minimal 4s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      left: -1.5px;
+      text-shadow: 1px 0 var(--accent3);
+      animation: glitch-minimal-2 5s infinite linear alternate-reverse;
+    }
+
+    /* Minimal keyframes: mostly calm, occasional stutter */
+    @keyframes glitch-minimal {
+
+      0%,
+      90% {
+        clip: rect(0, 0, 0, 0);
+        transform: skew(0deg);
+      }
+
+      92% {
+        clip: rect(15px, 9999px, 35px, 0);
+        transform: skew(0.5deg);
+      }
+
+      94% {
+        clip: rect(40px, 9999px, 60px, 0);
+        transform: skew(-0.2deg);
+      }
+
+      96%,
+      100% {
+        clip: rect(0, 0, 0, 0);
+        transform: skew(0deg);
+      }
+    }
+
+    @keyframes glitch-minimal-2 {
+
+      0%,
+      85% {
+        clip: rect(0, 0, 0, 0);
+        transform: skew(0deg);
+      }
+
+      87% {
+        clip: rect(60px, 9999px, 80px, 0);
+        transform: skew(-0.4deg);
+      }
+
+      89% {
+        clip: rect(20px, 9999px, 40px, 0);
+        transform: skew(0.3deg);
+      }
+
+      91%,
+      100% {
+        clip: rect(0, 0, 0, 0);
+        transform: skew(0deg);
+      }
+    }
+  </style>
+</head>
+
+<body id="body">
+
+  <!-- BG Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo glitch" onclick="goTo('hero')" data-text="GAME ON">
+      <svg class="logo-icon" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Controller body -->
+        <path
+          d="M18 20 C10 20 4 28 4 38 C4 50 12 56 22 54 C28 52 32 46 36 40 L64 40 C68 46 72 52 78 54 C88 56 96 50 96 38 C96 28 90 20 82 20 L68 16 C64 14 58 12 50 12 C42 12 36 14 32 16 Z"
+          fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="1.8" />
+        <!-- Left grip indent -->
+        <path d="M18 20 C14 22 10 28 8 36" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+        <!-- Right grip indent -->
+        <path d="M82 20 C86 22 90 28 92 36" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+        <!-- D-Pad -->
+        <rect x="18" y="26" width="5" height="14" rx="1.5" fill="currentColor" opacity="0.8" />
+        <rect x="13" y="31" width="14" height="5" rx="1.5" fill="currentColor" opacity="0.8" />
+        <!-- Right buttons (□ △ ○ ×) -->
+        <circle cx="72" cy="29" r="2.5" fill="currentColor" opacity="0.9" />
+        <circle cx="78" cy="33" r="2.5" fill="currentColor" opacity="0.9" />
+        <circle cx="72" cy="37" r="2.5" fill="currentColor" opacity="0.9" />
+        <circle cx="66" cy="33" r="2.5" fill="currentColor" opacity="0.9" />
+        <!-- Left analog stick -->
+        <circle cx="33" cy="38" r="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6" />
+        <circle cx="33" cy="38" r="2.5" fill="currentColor" opacity="0.8" />
+        <!-- Right analog stick -->
+        <circle cx="58" cy="38" r="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6" />
+        <circle cx="58" cy="38" r="2.5" fill="currentColor" opacity="0.8" />
+        <!-- Touchpad center -->
+        <rect x="41" y="22" width="18" height="11" rx="3" fill="currentColor" opacity="0.25" stroke="currentColor"
+          stroke-width="1.2" />
+        <!-- Options & Create buttons -->
+        <circle cx="62" cy="22" r="2" fill="currentColor" opacity="0.7" />
+        <rect x="37" y="21" width="5" height="2.5" rx="1" fill="currentColor" opacity="0.7" />
+        <!-- L1 / R1 bumpers -->
+        <path d="M28 16 C24 14 18 15 16 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          opacity="0.7" />
+        <path d="M72 16 C76 14 82 15 84 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          opacity="0.7" />
+        <!-- PS Logo center -->
+        <circle cx="50" cy="31" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.9" />
+        <text x="50" y="34" font-size="4" fill="currentColor" text-anchor="middle" font-family="Arial"
+          font-weight="bold" opacity="0.9">PS</text>
+      </svg>
+      GAME<span> ON</span>
+    </div>
+    <div class="nav-links">
+      <a onclick="goTo('zones')">Zones</a>
+      <a onclick="goTo('games')">Games</a>
+      <a onclick="goTo('pricing')">Pricing</a>
+      <a onclick="goTo('book')">Book Slot</a>
+      <a onclick="goTo('live')">Live Status</a>
+      <a onclick="goTo('info')">Info</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <div class="theme-dot"></div>
+        <span id="themeLabel">Blue Theme</span>
+      </button>
+      <button class="btn btn-outline btn-sm" onclick="openModal('login')">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('register')">Sign Up</button>
+      <button class="btn btn-sm" id="adminBtn" style="background:var(--gradient-btn);color:#000;display:none"
+        onclick="toggleAdmin()">Admin</button>
+    </div>
+  </nav>
+
+  <!-- TICKER STRIP -->
+  <div class="ticker-strip">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- Block 1 (duplicated as block 2 for seamless loop) -->
+      <span class="ticker-item"><span class="ticker-slash">//</span><span class="ticker-word">NEXT LEVEL
+          GAMING</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">PS4</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">PS5</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">GOD OF WAR</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">GTA V</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">SPIDER-MAN 2</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">ELDEN RING</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">MORTAL KOMBAT</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">CALL OF DUTY</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">4K HDR</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">DUALSENSE</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">BOOK NOW</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">RED DEAD REDEMPTION</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">GHOST OF TSUSHIMA</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">BLACK MYTH WUKONG</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">LEVEL UP</span><span class="ticker-slash">//</span></span>
+      <!-- Block 2 (seamless duplicate) -->
+      <span class="ticker-item"><span class="ticker-slash">//</span><span class="ticker-word">NEXT LEVEL
+          GAMING</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">PS4</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">PS5</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">GOD OF WAR</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">GTA V</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">SPIDER-MAN 2</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">ELDEN RING</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">MORTAL KOMBAT</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">CALL OF DUTY</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">4K HDR</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">DUALSENSE</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">BOOK NOW</span><span class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">RED DEAD REDEMPTION</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">GHOST OF TSUSHIMA</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">BLACK MYTH WUKONG</span><span
+          class="ticker-slash">//</span></span>
+      <span class="ticker-item"><span class="ticker-word">LEVEL UP</span><span class="ticker-slash">//</span></span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="content">
+    <section id="hero" style="max-width:100%;padding:0;">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-joystick">
+            <svg width="160" height="96" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg"
+              style="filter:drop-shadow(0 0 20px var(--accent1))">
+              <!-- Controller body -->
+              <path
+                d="M18 20 C10 20 4 28 4 38 C4 50 12 56 22 54 C28 52 32 46 36 40 L64 40 C68 46 72 52 78 54 C88 56 96 50 96 38 C96 28 90 20 82 20 L68 16 C64 14 58 12 50 12 C42 12 36 14 32 16 Z"
+                fill="var(--accent1)" opacity="0.12" stroke="var(--accent1)" stroke-width="1.5" />
+              <!-- Left grip curve -->
+              <path d="M18 20 C14 22 10 28 8 36" stroke="var(--accent1)" stroke-width="1.2" opacity="0.5" />
+              <!-- Right grip curve -->
+              <path d="M82 20 C86 22 90 28 92 36" stroke="var(--accent1)" stroke-width="1.2" opacity="0.5" />
+              <!-- D-Pad vertical -->
+              <rect x="18" y="26" width="5" height="14" rx="1.5" fill="var(--accent1)" opacity="0.85" />
+              <!-- D-Pad horizontal -->
+              <rect x="13" y="31" width="14" height="5" rx="1.5" fill="var(--accent1)" opacity="0.85" />
+              <!-- Face buttons △ ○ × □ -->
+              <circle cx="72" cy="29" r="2.8" fill="var(--accent3)" opacity="0.95" />
+              <circle cx="78" cy="34" r="2.8" fill="var(--accent1)" opacity="0.95" />
+              <circle cx="72" cy="39" r="2.8" fill="var(--accent3)" opacity="0.95" />
+              <circle cx="66" cy="34" r="2.8" fill="var(--accent1)" opacity="0.95" />
+              <!-- Symbol details on buttons -->
+              <text x="72" y="31" font-size="3.5" fill="#000" text-anchor="middle" font-family="Arial"
+                font-weight="bold">△</text>
+              <text x="78.2" y="35.8" font-size="3.5" fill="#000" text-anchor="middle" font-family="Arial"
+                font-weight="bold">○</text>
+              <text x="72" y="41" font-size="3.5" fill="#000" text-anchor="middle" font-family="Arial"
+                font-weight="bold">×</text>
+              <text x="65.8" y="35.8" font-size="3.5" fill="#000" text-anchor="middle" font-family="Arial"
+                font-weight="bold">□</text>
+              <!-- Left analog stick -->
+              <circle cx="33" cy="38" r="5.5" fill="none" stroke="var(--accent1)" stroke-width="1.5" opacity="0.5" />
+              <circle cx="33" cy="38" r="3" fill="var(--accent1)" opacity="0.9" />
+              <!-- Right analog stick -->
+              <circle cx="58" cy="38" r="5.5" fill="none" stroke="var(--accent1)" stroke-width="1.5" opacity="0.5" />
+              <circle cx="58" cy="38" r="3" fill="var(--accent1)" opacity="0.9" />
+              <!-- Touchpad -->
+              <rect x="41" y="21" width="18" height="12" rx="3" fill="var(--accent1)" opacity="0.2"
+                stroke="var(--accent1)" stroke-width="1.2" />
+              <!-- Touchpad line -->
+              <line x1="50" y1="21" x2="50" y2="33" stroke="var(--accent1)" stroke-width="0.8" opacity="0.4" />
+              <!-- Options button -->
+              <circle cx="62" cy="21" r="2.2" fill="var(--accent1)" opacity="0.7" />
+              <!-- Create button -->
+              <rect x="36" y="20" width="5.5" height="3" rx="1.2" fill="var(--accent1)" opacity="0.7" />
+              <!-- L1 bumper -->
+              <path d="M28 16 C24 14 18 15 16 18" stroke="var(--accent1)" stroke-width="2.2" stroke-linecap="round"
+                opacity="0.8" />
+              <!-- R1 bumper -->
+              <path d="M72 16 C76 14 82 15 84 18" stroke="var(--accent1)" stroke-width="2.2" stroke-linecap="round"
+                opacity="0.8" />
+              <!-- L2 trigger -->
+              <path d="M29 13 C25 11 18 12 15 16" stroke="var(--accent3)" stroke-width="1.5" stroke-linecap="round"
+                opacity="0.6" />
+              <!-- R2 trigger -->
+              <path d="M71 13 C75 11 82 12 85 16" stroke="var(--accent3)" stroke-width="1.5" stroke-linecap="round"
+                opacity="0.6" />
+              <!-- PS button center -->
+              <circle cx="50" cy="30" r="4" fill="none" stroke="var(--accent1)" stroke-width="1.5" opacity="0.9" />
+              <text x="50" y="32.5" font-size="4.2" fill="var(--accent1)" text-anchor="middle" font-family="Arial"
+                font-weight="bold" opacity="0.95">PS</text>
+              <!-- Light bar bottom -->
+              <path d="M38 54 C42 56 58 56 62 54" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round"
+                opacity="0.6" />
+            </svg>
+          </div>
+          <div class="hero-badge">● CHENNAI'S PREMIUM GAMING ZONE</div>
+          <h1 class="hero-title">
+            GAME
+            <span class="highlight">ON</span>
+          </h1>
+          <p class="hero-tagline">Experience Next Level Gaming with Game On</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="goTo('pricing')">Book a Slot Now</button>
+            <button class="btn btn-outline" onclick="goTo('zones')">Explore Zones</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num">3</span><span class="stat-label">Gaming Consoles</span></div>
+            <div class="stat"><span class="stat-num">4</span><span class="stat-label">Players Max</span></div>
+            <div class="stat"><span class="stat-num">12<span style="font-size:1rem">hr</span></span><span
+                class="stat-label">Daily Operation</span></div>
+            <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Fun Guaranteed</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONES -->
+    <div class="section-wrapper">
+      <section id="zones">
+        <div class="section-header">
+          <span class="section-tag">// what we offer</span>
+          <h2 class="section-title">GAMING ZONES</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="consoles-grid">
+          <!-- PS4 -->
+          <div class="console-card">
+            <div class="availability-badge avail-open" id="ps4Badge">AVAILABLE</div>
+            <div class="console-icon"><img src="images/ps 4.png" alt="PS4"
+                style="width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 12px var(--accent-glow));">
+            </div>
+            <div class="console-name">PS4</div>
+            <div class="console-tag">STATION 01</div>
+            <p class="console-desc">Full PlayStation 4 gaming experience with a huge library of titles. Perfect for
+              classic gaming sessions.</p>
+            <div class="console-specs">
+              <div class="spec-item"><span class="spec-label">Max Players</span><span class="spec-value">1 – 4</span>
+              </div>
+              <div class="spec-item"><span class="spec-label">Controller</span><span class="spec-value">DualShock
+                  4</span></div>
+              <div class="spec-item"><span class="spec-label">Display</span><span class="spec-value">Full HD</span>
+              </div>
+            </div>
+          </div>
+          <!-- PS5 #1 -->
+          <div class="console-card">
+            <div class="availability-badge avail-open" id="ps5_1Badge">AVAILABLE</div>
+            <div class="console-icon"><img src="images/ps5.png" alt="PS5"
+                style="width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 12px var(--accent-glow));">
+            </div>
+            <div class="console-name">PS5</div>
+            <div class="console-tag">STATION 02</div>
+            <p class="console-desc">Next-gen PlayStation 5 with lightning-fast SSD, haptic feedback controllers and 4K
+              gaming.</p>
+            <div class="console-specs">
+              <div class="spec-item"><span class="spec-label">Max Players</span><span class="spec-value">1 – 4</span>
+              </div>
+              <div class="spec-item"><span class="spec-label">Controller</span><span class="spec-value">DualSense</span>
+              </div>
+              <div class="spec-item"><span class="spec-label">Display</span><span class="spec-value">4K HDR</span></div>
+            </div>
+          </div>
+          <!-- PS5 #2 -->
+          <div class="console-card">
+            <div class="availability-badge avail-open" id="ps5_2Badge">AVAILABLE</div>
+            <div class="console-icon"><img src="images/ps5.png" alt="PS5"
+                style="width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 12px var(--accent-glow));">
+            </div>
+            <div class="console-name">PS5</div>
+            <div class="console-tag">STATION 03</div>
+            <p class="console-desc">Second PS5 station for back-to-back gaming sessions. Same premium next-gen
+              experience.</p>
+            <div class="console-specs">
+              <div class="spec-item"><span class="spec-label">Max Players</span><span class="spec-value">1 – 4</span>
+              </div>
+              <div class="spec-item"><span class="spec-label">Controller</span><span class="spec-value">DualSense</span>
+              </div>
+              <div class="spec-item"><span class="spec-label">Display</span><span class="spec-value">4K HDR</span></div>
+            </div>
+          </div>
+          <!-- Driving Simulator -->
+          <div class="console-card sim-card">
+            <div class="sim-icon">🏎️</div>
+            <div class="sim-info">
+              <div class="sim-badge">★ EXPERIENCE ZONE – COMING SOON</div>
+              <div class="console-name">Driving Simulator</div>
+              <p class="console-desc">Feel the thrill of realistic racing with our immersive driving simulator setup
+                featuring force feedback steering wheel, pedals, and a racing seat. An adrenaline-pumping experience
+                unlike anything else!</p>
+              <div style="margin-top:12px;font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">📍
+                Available at Game On • Stay tuned for bookings</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- GAMES AVAILABLE -->
+    <section id="games" style="max-width:100%;padding:60px 0;background:var(--bg-primary);">
+      <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+        <div class="section-header">
+          <span class="section-tag">// titles available to play</span>
+          <h2 class="section-title">GAMES AVAILABLE</h2>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-muted);margin-top:12px;font-size:0.9rem;">All titles available on PS4 &amp; PS5 —
+            walk in and pick your battle</p>
+        </div>
+      </div>
+
+      <!-- FULL SCREEN SLIDESHOW -->
+      <div class="slideshow-wrapper">
+        <!-- Prev Button -->
+        <button class="slide-btn slide-prev" onclick="moveSlide(-1)">&#8249;</button>
+        <!-- Next Button -->
+        <button class="slide-btn slide-next" onclick="moveSlide(1)">&#8250;</button>
+
+        <!-- Slides Track -->
+        <div class="slideshow-track" id="slideshowTrack">
+
+          <!-- ▼▼▼ GAME 01 — GTA V ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path e.g. src="images/gtav.jpg" -->
+          <div class="slide">
+            <img src="images/gta-5.jpg" alt="GTA V"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🚗<span>Grand Theft Auto V</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Grand Theft Auto V</div>
+              <div class="slide-genre">Open World · Action</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 01 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 02 — EA SPORTS FC 25 ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/fc 25.jpg" alt="EA FC 25"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">⚽<span>EA Sports FC 25</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">EA Sports FC 25</div>
+              <div class="slide-genre">Football · Sports</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 02 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 03 — GOD OF WAR RAGNAROK ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/god5.jpg" alt="God of War"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">⚔️<span>God of War Ragnarök</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">God of War Ragnarök</div>
+              <div class="slide-genre">Action · Adventure</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 03 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 04 — MORTAL KOMBAT 1 ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/mk.jpg" alt="Mortal Kombat 1"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🥊<span>Mortal Kombat 1</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Mortal Kombat 1</div>
+              <div class="slide-genre">Fighting</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 04 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 05 — CALL OF DUTY MW III ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/cod.jpg" alt="Call of Duty"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🔫<span>Call of Duty: MW III</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Call of Duty: MW III</div>
+              <div class="slide-genre">FPS · Shooter</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 05 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 06 — SPIDER-MAN 2 ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/spider2.jpeg" alt="Spider-Man 2"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🕷️<span>Spider-Man 2</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS5</div>
+              <div class="slide-title">Marvel's Spider-Man 2</div>
+              <div class="slide-genre">Action · Adventure</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 06 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 07 — SPIDER-MAN MILES MORALES ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/spider man miles.jpg" alt="Miles Morales"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🕷️<span>Miles Morales</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Spider-Man: Miles Morales</div>
+              <div class="slide-genre">Action · Adventure</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 07 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 08 — WWE 2K26 ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/wwe.jpg" alt="WWE 2K26"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🏆<span>WWE 2K26</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">WWE 2K26</div>
+              <div class="slide-genre">Wrestling · Sports</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 08 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 09 — ELDEN RING ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/elden.jpg" alt="Elden Ring"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🔮<span>Elden Ring</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Elden Ring</div>
+              <div class="slide-genre">RPG · Dark Fantasy</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 09 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 10 — DIRT 5 ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/hero_dirt5.jpg" alt="Dirt 5"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🏁<span>Dirt 5</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Dirt 5</div>
+              <div class="slide-genre">Racing · Off-Road</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 10 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 11 — NFS HEAT ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/need-for-speed-heat-.jpg" alt="NFS Heat"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🚗<span>NFS Heat</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Need for Speed: Heat</div>
+              <div class="slide-genre">Racing · Street</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 11 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 12 — IT TAKES TWO ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/it takes two.jpg" alt="It Takes Two"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🤝<span>It Takes Two</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">It Takes Two</div>
+              <div class="slide-genre">Co-op · Adventure</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 12 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 13 — A WAY OUT ▼▼▼ -->
+          <!-- TO CHANGE PHOTO: replace src="..." with your image path -->
+          <div class="slide">
+            <img src="images/way out.jpg" alt="A Way Out"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🔓<span>A Way Out</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">A Way Out</div>
+              <div class="slide-genre">Co-op · Action</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 13 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 14 — THE LAST OF US ▼▼▼ -->
+          <div class="slide">
+            <img src="images/lastofus.jpg" alt="The Last of Us"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🧟<span>The Last of Us</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">The Last of Us</div>
+              <div class="slide-genre">Survival · Action</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 14 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 15 — RED DEAD REDEMPTION ▼▼▼ -->
+          <div class="slide">
+            <img src="images/red dead.jpg" alt="Red Dead Redemption"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🤠<span>Red Dead Redemption</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">Red Dead Redemption</div>
+              <div class="slide-genre">Open World · Western</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 16 ▲▲▲ -->
+          <!-- ▼▼▼ GAME 16 —  BLACK MYTH WUKONG▼▼▼ -->
+          <div class="slide">
+            <img src="images/black-myth-wukong.jpeg" alt="BLACK MYTH WUKONG"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🤠<span>BLACK MYTH WUKONG</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">BLACK MYTH WUKONG</div>
+              <div class="slide-genre">Action · mythology</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 16 ▲▲▲ -->
+
+          <!-- ▼▼▼ GAME 17 —  ▼▼▼ -->
+          <div class="slide">
+            <img src="images/ghost-of-tsushima.jpg" alt="ghost of tsushima"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="slide-placeholder">🤠<span>GHOST OF TSUSHIMA</span></div>
+            <div class="slide-overlay">
+              <div class="slide-platform">PS4 / PS5</div>
+              <div class="slide-title">GHOST OF TSUSHIMA</div>
+              <div class="slide-genre">Open World · Japanese</div>
+            </div>
+          </div>
+          <!-- ▲▲▲ END GAME 17 ▲▲▲ -->
+
+          <!-- ============================================================ -->
+          <!-- ▼▼▼ ADD MORE GAMES — COPY THIS TEMPLATE ▼▼▼                 -->
+          <!-- <div class="slide">                                           -->
+          <!--   <img src="YOUR_IMAGE_PATH" alt="GAME NAME"                 -->
+          <!--        onerror="...">                                         -->
+          <!--   <div class="slide-placeholder">EMOJI<span>NAME</span></div>-->
+          <!--   <div class="slide-overlay">                                 -->
+          <!--     <div class="slide-platform">PS4 / PS5</div>              -->
+          <!--     <div class="slide-title">GAME TITLE</div>                -->
+          <!--     <div class="slide-genre">GENRE</div>                     -->
+          <!--   </div>                                                      -->
+          <!-- </div>                                                        -->
+          <!-- ============================================================ -->
+
+        </div><!-- end slideshow-track -->
+
+        <!-- Dot Indicators -->
+        <div class="slide-dots" id="slideDots"></div>
+
+        <!-- Slide Counter -->
+        <div class="slide-counter"><span id="slideCurrentNum">1</span> / <span id="slideTotalNum">15</span></div>
+      </div><!-- end slideshow-wrapper -->
+    </section>
+
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="section-header">
+        <span class="section-tag">// transparent pricing</span>
+        <h2 class="section-title">PRICING PLANS</h2>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-muted);margin-top:12px;font-size:0.9rem;">Per console · PS4 & PS5 same price · Select
+          your slot duration while booking</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="players-label">1 PLAYER</div>
+          <div class="price-main"><span class="price-amount">₹100</span><span class="price-per">/hr per person</span>
+          </div>
+          <div class="price-breakdown">
+            <div class="price-row"><span class="label">1 Hour</span><span class="val">₹100</span></div>
+            <div class="price-row"><span class="label">2 Hours</span><span class="val">₹200</span></div>
+            <div class="price-row"><span class="label">3 Hours</span><span class="val">₹300</span></div>
+          </div>
+          <button class="btn btn-outline mt-16" style="width:100%" onclick="goTo('book')">Book Now</button>
+        </div>
+        <div class="price-card featured">
+          <div class="players-label">2 PLAYERS</div>
+          <div class="price-main"><span class="price-amount">₹90</span><span class="price-per">/hr per person</span>
+          </div>
+          <div class="price-breakdown">
+            <div class="price-row"><span class="label">1 Hour</span><span class="val">₹180 total</span></div>
+            <div class="price-row"><span class="label">2 Hours</span><span class="val">₹360 total</span></div>
+            <div class="price-row"><span class="label">3 Hours</span><span class="val">₹540 total</span></div>
+          </div>
+          <button class="btn btn-primary mt-16" style="width:100%" onclick="goTo('book')">Book Now</button>
+        </div>
+        <div class="price-card">
+          <div class="players-label">3 – 4 PLAYERS</div>
+          <div class="price-main"><span class="price-amount">₹80</span><span class="price-per">/hr per person</span>
+          </div>
+          <div class="price-breakdown">
+            <div class="price-row"><span class="label">1 Hour</span><span class="val">₹240–₹320 total</span></div>
+            <div class="price-row"><span class="label">2 Hours</span><span class="val">₹480–₹640 total</span></div>
+            <div class="price-row"><span class="label">3 Hours</span><span class="val">₹720–₹960 total</span></div>
+          </div>
+          <button class="btn btn-outline mt-16" style="width:100%" onclick="goTo('book')">Book Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK SLOT -->
+    <div class="section-wrapper">
+      <section id="book">
+        <div class="section-header">
+          <span class="section-tag">// reserve your session</span>
+          <h2 class="section-title">BOOK A SLOT</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="booking-wrapper">
+          <!-- Steps -->
+          <div class="booking-steps">
+            <div class="step active" id="stepEl1">
+              <div class="step-num">1</div>
+              <div class="step-label">Console</div>
+            </div>
+            <div class="step" id="stepEl2">
+              <div class="step-num">2</div>
+              <div class="step-label">Date & Slot</div>
+            </div>
+            <div class="step" id="stepEl3">
+              <div class="step-num">3</div>
+              <div class="step-label">Details</div>
+            </div>
+            <div class="step" id="stepEl4">
+              <div class="step-num">4</div>
+              <div class="step-label">Payment</div>
+            </div>
+          </div>
+
+          <!-- Step 1: Console -->
+          <div id="step1">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>SELECT CONSOLE</label>
+                <div class="console-cards">
+                  <div class="console-card-select" onclick="selectConsole('PS4_1', this)">
+                    <span class="console-card-icon"><img src="images/ps 4.png" alt="PS4"
+                        style="width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 10px var(--accent-glow));"></span>
+                    <span class="console-card-name">PS4</span>
+                    <span class="console-card-id">STATION 01</span>
+                  </div>
+                  <div class="console-card-select" onclick="selectConsole('PS5_1', this)">
+                    <span class="console-card-icon"><img src="images/ps5.png" alt="PS5"
+                        style="width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 10px var(--accent-glow));"></span>
+                    <span class="console-card-name">PS5</span>
+                    <span class="console-card-id">STATION 02</span>
+                  </div>
+                  <div class="console-card-select" onclick="selectConsole('PS5_2', this)">
+                    <span class="console-card-icon"><img src="images/ps5.png" alt="PS5"
+                        style="width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 10px var(--accent-glow));"></span>
+                    <span class="console-card-name">PS5</span>
+                    <span class="console-card-id">STATION 03</span>
+                  </div>
+                </div>
+                <input type="hidden" id="console" value="">
+              </div>
+
+              <div class="form-group">
+                <label>NUMBER OF PLAYERS</label>
+                <select id="players" onchange="updatePricing()">
+                  <option value="">Select Players</option>
+                  <option value="1">1 Player – ₹100/hr each</option>
+                  <option value="2">2 Players – ₹90/hr each</option>
+                  <option value="3">3 Players – ₹80/hr each</option>
+                  <option value="4">4 Players – ₹80/hr each</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>DURATION</label>
+                <select id="duration" onchange="onDurationChange()">
+                  <option value="">Select Duration</option>
+                  <option value="1">1 Hour</option>
+                  <option value="2">2 Hours</option>
+                  <option value="3">3 Hours</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>ESTIMATED COST</label>
+                <input type="text" id="costDisplay" readonly value="Select options above"
+                  style="background:rgba(0,170,255,0.05);color:var(--accent1);font-family:var(--font-display);font-weight:700;">
+              </div>
+            </div>
+            <div class="mt-24 text-center">
+              <button class="btn btn-primary" onclick="goStep(2)">Choose Date & Time →</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Date & Slot -->
+          <div id="step2" class="hidden">
+            <div class="form-group full">
+              <label>SELECT DATE</label>
+              <div class="date-selector-container">
+                <div class="date-cards" id="dateCardsContainer">
+                  <!-- Generated via JS -->
+                </div>
+              </div>
+              <input type="hidden" id="bookDate">
+            </div>
+
+            <div class="form-group full">
+              <label>AVAILABLE TIME SLOTS — <span style="color:#00cc00">■ Available</span> &nbsp;<span
+                  style="color:#ff4444">■ Booked</span></label>
+
+              <!-- Morning Slots -->
+              <div class="slot-category">
+                <div class="category-header">
+                  <div class="category-title"><span class="category-icon">🌅</span> MORNING</div>
+                </div>
+                <div class="slot-grid" id="slotGridMorning">
+                  <!-- Generated via JS -->
+                </div>
+              </div>
+
+              <!-- Afternoon Slots -->
+              <div class="slot-category">
+                <div class="category-header">
+                  <div class="category-title"><span class="category-icon">☀️</span> AFTERNOON</div>
+                </div>
+                <div class="slot-grid" id="slotGridAfternoon">
+                  <!-- Generated via JS -->
+                </div>
+              </div>
+
+              <!-- Evening Slots -->
+              <div class="slot-category">
+                <div class="category-header">
+                  <div class="category-title"><span class="category-icon">🌙</span> EVENING</div>
+                </div>
+                <div class="slot-grid" id="slotGridEvening">
+                  <!-- Generated via JS -->
+                </div>
+              </div>
+
+              <div id="noSlotsMsg" class="hidden mt-16 text-center" style="color:var(--text-muted); font-size:0.9rem;">
+                No slots available for the selected date and duration.
+              </div>
+            </div>
+
+            <div class="mt-24" style="display:flex;gap:12px;justify-content:center">
+              <button class="btn btn-outline" onclick="goStep(1)">← Back</button>
+              <button class="btn btn-primary" onclick="goStep(3)">Enter Details →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: User Details -->
+          <div id="step3" class="hidden">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>YOUR NAME</label>
+                <input type="text" id="userName" placeholder="Enter your name">
+              </div>
+              <div class="form-group">
+                <label>PHONE NUMBER</label>
+                <input type="tel" id="userPhone" placeholder="+91 XXXXX XXXXX">
+              </div>
+              <div class="form-group full">
+                <label>EMAIL (OPTIONAL)</label>
+                <input type="email" id="userEmail" placeholder="youremail@example.com">
+              </div>
+              <div class="form-group full">
+                <label>SPECIAL REQUESTS (OPTIONAL)</label>
+                <input type="text" id="userNotes" placeholder="Any specific games, preferences...">
+              </div>
+            </div>
+            <div class="mt-24" style="display:flex;gap:12px;justify-content:center">
+              <button class="btn btn-outline" onclick="goStep(2)">← Back</button>
+              <button class="btn btn-primary" onclick="goStep(4)">Choose Payment →</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Payment -->
+          <div id="step4" class="hidden">
+            <div class="booking-summary" id="bookingSummary"></div>
+            <div class="form-group mt-16">
+              <label>PAYMENT METHOD</label>
+              <div class="payment-options">
+                <div class="pay-opt selected" id="payOnline" onclick="selectPay('online')">
+                  <span class="pay-icon">💳</span>
+                  <div class="pay-label">PAY ONLINE<br><small style="color:var(--text-muted)">UPI / Card / Net
+                      Banking</small></div>
+                </div>
+                <div class="pay-opt" id="payShop" onclick="selectPay('shop')">
+                  <span class="pay-icon">🏪</span>
+                  <div class="pay-label">PAY AT SHOP<br><small style="color:var(--text-muted)">Cash / Card on
+                      arrival</small></div>
+                </div>
+              </div>
+            </div>
+            <div id="upiSection" class="mt-16">
+              <div class="qr-container">
+                <div class="qr-hint">⚡ SCAN TO PAY VIA UPI</div>
+                <div class="qr-image-wrapper">
+                  <img src="images/payment qr.jpg" alt="UPI Payment QR" class="qr-image">
+                </div>
+                <div class="upi-name">The Engineer's Cafe</div>
+                <div class="qr-instruction">
+                  Scan this QR code using any UPI App (GPay, PhonePe, Paytm)<br>
+                  to complete your payment of <strong id="qrAmountDisplay" style="color:var(--accent3)">₹0</strong>
+                </div>
+              </div>
+            </div>
+            <div
+              style="margin-top:24px;padding:16px;background:rgba(0,204,0,0.05);border:1px solid #00660033;border-radius:8px;font-size:0.85rem;color:var(--text-muted);">
+              📱 A WhatsApp confirmation will be sent to your phone number after booking.
+            </div>
+            <div class="mt-24" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-outline" onclick="goStep(3)">← Back</button>
+              <button class="btn btn-primary" onclick="confirmBooking()">✓ CONFIRM BOOKING</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- LIVE STATUS -->
+    <section id="live">
+      <div class="section-header">
+        <span class="section-tag">// real-time</span>
+        <h2 class="section-title">LIVE AVAILABILITY</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="live-header">
+        <div class="live-dot"></div>
+        <span class="live-text">LIVE STATUS</span>
+        <span class="live-time" id="liveTime"></span>
+      </div>
+      <div class="consoles-live">
+        <div class="console-live-card">
+          <div class="console-live-name">PS4 — Station 01</div>
+          <div class="console-live-status status-available" id="live_ps4">● Available</div>
+          <div class="status-occupied-bar">
+            <div class="status-fill" style="width:0%" id="bar_ps4"></div>
+          </div>
+        </div>
+        <div class="console-live-card">
+          <div class="console-live-name">PS5 — Station 02</div>
+          <div class="console-live-status status-available" id="live_ps5_1">● Available</div>
+          <div class="status-occupied-bar">
+            <div class="status-fill" style="width:0%" id="bar_ps5_1"></div>
+          </div>
+        </div>
+        <div class="console-live-card">
+          <div class="console-live-name">PS5 — Station 03</div>
+          <div class="console-live-status status-available" id="live_ps5_2">● Available</div>
+          <div class="status-occupied-bar">
+            <div class="status-fill" style="width:0%" id="bar_ps5_2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO -->
+    <div class="section-wrapper">
+      <section id="info">
+        <div class="section-header">
+          <span class="section-tag">// find us</span>
+          <h2 class="section-title">VISIT US</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div class="info-title">LOCATION</div>
+            <p class="info-text">No 924, Poonamallee High Rd,<br>Arumbakkam, Chennai,<br>Tamil Nadu 600106</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">⏰</div>
+            <div class="info-title">HOURS</div>
+            <p class="info-text">Open Every Day<br><strong style="color:var(--accent1)">11:00 AM – 11:00
+                PM</strong><br>365 days a year</p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📱</div>
+            <div class="info-title">CONTACT</div>
+            <p class="info-text">
+              <a href="tel:7845806422">📞 78458 06422</a><br>
+              <a href="https://wa.me/917845806422" target="_blank">💬 WhatsApp Us</a>
+            </p>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🗺️</div>
+            <div class="info-title">DIRECTIONS</div>
+            <p class="info-text"><a href="https://maps.google.com/?q=Game+On+Arumbakkam+Chennai" target="_blank">Open in
+                Google Maps →</a><br>Near Arumbakkam Metro Station</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">GAME ON</div>
+      <p class="footer-tagline">Experience Next Level Gaming with Game On</p>
+      <div class="footer-links">
+        <a onclick="goTo('zones')">Zones</a>
+        <a onclick="goTo('pricing')">Pricing</a>
+        <a onclick="goTo('book')">Book Now</a>
+        <a onclick="goTo('info')">Contact</a>
+        <a onclick="openModal('login')">Login</a>
+      </div>
+      <p class="footer-copy">© 2025 Game On, Arumbakkam, Chennai. All rights reserved.</p>
+    </footer>
+  </div><!-- end content -->
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <span class="modal-close" onclick="closeModal('login')">✕</span>
+      <div class="modal-title">WELCOME BACK</div>
+      <div class="tabs">
+        <div class="tab active" id="tabLogin" onclick="switchTab('login')">Login</div>
+        <div class="tab" id="tabRegister" onclick="switchTab('register')">Register</div>
+      </div>
+      <!-- Login Form -->
+      <div id="loginForm">
+        <div class="form-group"><label>PHONE / EMAIL</label><input type="text" id="loginId"
+            placeholder="Phone or Email"></div>
+        <div class="form-group mt-16"><label>PASSWORD</label><input type="password" id="loginPass"
+            placeholder="••••••••"></div>
+        <button class="btn btn-primary mt-24" style="width:100%" onclick="doLogin()">LOGIN</button>
+      </div>
+      <!-- Register Form -->
+      <div id="registerForm" class="hidden">
+        <div class="form-group"><label>FULL NAME</label><input type="text" id="regName" placeholder="Your Name"></div>
+        <div class="form-group mt-16"><label>PHONE</label><input type="tel" id="regPhone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group mt-16"><label>EMAIL</label><input type="email" id="regEmail"
+            placeholder="email@example.com"></div>
+        <div class="form-group mt-16"><label>PASSWORD</label><input type="password" id="regPass"
+            placeholder="Create password"></div>
+        <button class="btn btn-primary mt-24" style="width:100%" onclick="doRegister()">CREATE ACCOUNT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div class="modal-overlay" id="adminModal" style="align-items:flex-start;padding-top:80px;">
+    <div class="modal" style="max-width:900px;width:95%">
+      <span class="modal-close" onclick="closeModal('admin')">✕</span>
+      <div class="modal-title" style="display: flex; align-items: center; gap: 12px; height: 36px;">
+        <svg width="40" height="26" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg"
+          style="filter:drop-shadow(0 0 6px var(--accent1)); margin: 0; display: block;">
+          <path
+            d="M18 20 C10 20 4 28 4 38 C4 50 12 56 22 54 C28 52 32 46 36 40 L64 40 C68 46 72 52 78 54 C88 56 96 50 96 38 C96 28 90 20 82 20 L68 16 C64 14 58 12 50 12 C42 12 36 14 32 16 Z"
+            fill="var(--accent1)" opacity="0.15" stroke="var(--accent1)" stroke-width="1.8" />
+          <rect x="18" y="26" width="5" height="14" rx="1.5" fill="var(--accent1)" opacity="0.85" />
+          <rect x="13" y="31" width="14" height="5" rx="1.5" fill="var(--accent1)" opacity="0.85" />
+          <circle cx="72" cy="29" r="2.5" fill="var(--accent3)" opacity="0.95" />
+          <circle cx="78" cy="34" r="2.5" fill="var(--accent1)" opacity="0.95" />
+          <circle cx="72" cy="39" r="2.5" fill="var(--accent3)" opacity="0.95" />
+          <circle cx="66" cy="34" r="2.5" fill="var(--accent1)" opacity="0.95" />
+          <circle cx="33" cy="38" r="5" fill="none" stroke="var(--accent1)" stroke-width="1.5" opacity="0.5" />
+          <circle cx="33" cy="38" r="2.8" fill="var(--accent1)" opacity="0.9" />
+          <circle cx="58" cy="38" r="5" fill="none" stroke="var(--accent1)" stroke-width="1.5" opacity="0.5" />
+          <circle cx="58" cy="38" r="2.8" fill="var(--accent1)" opacity="0.9" />
+          <rect x="41" y="21" width="18" height="12" rx="3" fill="var(--accent1)" opacity="0.2" stroke="var(--accent1)"
+            stroke-width="1.2" />
+          <path d="M28 16 C24 14 18 15 16 18" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round"
+            opacity="0.8" />
+          <path d="M72 16 C76 14 82 15 84 18" stroke="var(--accent1)" stroke-width="2" stroke-linecap="round"
+            opacity="0.8" />
+          <circle cx="50" cy="30" r="4" fill="none" stroke="var(--accent1)" stroke-width="1.5" opacity="0.9" />
+          <text x="50" y="32.5" font-size="4.2" fill="var(--accent1)" text-anchor="middle" font-family="Arial"
+            font-weight="bold">PS</text>
+        </svg>
+        <span class="glitch" data-text="GAME ON DASHBOARD"
+          style="color: var(--accent1); line-height: 1; margin-top: 5px; font-size: 1.4rem;">GAME ON DASHBOARD</span>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <div class="admin-stat-num" id="statTotal">0</div>
+          <div class="admin-stat-label">Total Bookings</div>
+        </div>
+        <div class="admin-stat">
+          <div class="admin-stat-num" id="statToday">0</div>
+          <div class="admin-stat-label">Today</div>
+        </div>
+        <div class="admin-stat">
+          <div class="admin-stat-num" id="statRevenue">₹0</div>
+          <div class="admin-stat-label">Revenue</div>
+        </div>
+        <div class="admin-stat">
+          <div class="admin-stat-num" id="statActive">0</div>
+          <div class="admin-stat-label">Active Now</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="bookings-table" id="bookingsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Console</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Duration</th>
+              <th>Players</th>
+              <th>Amount</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody">
+            <tr>
+              <td colspan="11" style="text-align:center;color:var(--text-muted);padding:24px">No bookings yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal" style="text-align:center">
+      <div style="font-size:4rem;margin-bottom:16px">✅</div>
+      <div class="modal-title" style="color:var(--accent1)">BOOKING CONFIRMED!</div>
+      <p style="color:var(--text-secondary);margin-bottom:20px">Your slot has been successfully reserved.</p>
+      <div id="confirmDetails"
+        style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:20px;text-align:left;font-size:0.85rem;color:var(--text-secondary);line-height:1.8;">
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:24px;">Please click below to send booking details
+        to your WhatsApp.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="closeModal('success')">DONE</button>
+        <button class="btn btn-outline" style="border-color:#25D366;color:#25D366" onclick="sendWhatsAppConfirmation()">
+          <span style="font-size:1rem;margin-right:8px">💬</span> WHATSAPP CONFIRMATION
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module">
+    // ================================================================
+    // 🔥 FIREBASE CONFIGURATION
+    // -----------------------------------------------------------
+    // STEP 1: Go to https://console.firebase.google.com
+    // STEP 2: Create a project → Enable Firestore (test mode)
+    // STEP 3: Project Settings → Add Web App → Copy config below
+    // ================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      doc,
+      query,
+      where,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgUmVD-oRKwKbEgWCWEfKjuMHlL1ljsM8",
+      authDomain: "gameon-7a291.firebaseapp.com",
+      projectId: "gameon-7a291",
+      storageBucket: "gameon-7a291.firebasestorage.app",
+      messagingSenderId: "841808638814",
+      appId: "1:841808638814:web:e0ff98de5beb384335d5cf"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ===== DATA =====
+    let currentUser = null;
+    let isAdmin = false;
+    let currentTheme = 'blue';
+    let selectedSlot = null;
+    let selectedPayMethod = 'online';
+    let bookings = [];
+    let lastBooking = null;
+
+    async function loadInitialData() {
+      try {
+        const snap = await getDocs(query(collection(db, 'bookings'), orderBy('created_at', 'desc')));
+        bookings = snap.docs.map(d => ({ ...d.data(), _firestoreId: d.id }));
+        updateLiveStatus();
+        if (isAdmin) renderAdminTable();
+      } catch (err) {
+        console.warn('Firebase not available or config not set:', err.message);
+      }
+    }
+
+    function getTodayStr() {
+      return new Date().toISOString().split('T')[0];
+    }
+    loadInitialData();
+
+
+    // ===== THEME =====
+    function toggleTheme() {
+      const body = document.getElementById('body');
+      if (currentTheme === 'blue') {
+        currentTheme = 'gold';
+        body.classList.remove('theme-red');
+        body.classList.add('theme-gold');
+        document.getElementById('themeLabel').textContent = 'Gold Theme';
+      } else if (currentTheme === 'gold') {
+        currentTheme = 'red';
+        body.classList.remove('theme-gold');
+        body.classList.add('theme-red');
+        document.getElementById('themeLabel').textContent = 'Red Theme';
+      } else {
+        currentTheme = 'blue';
+        body.classList.remove('theme-gold');
+        body.classList.remove('theme-red');
+        document.getElementById('themeLabel').textContent = 'Blue Theme';
+      }
+    }
+
+    // ===== SCROLL =====
+    function goTo(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ===== MODAL =====
+    function openModal(type) {
+      if (type === 'login' || type === 'register') {
+        document.getElementById('loginModal').classList.add('open');
+        if (type === 'register') switchTab('register');
+        else switchTab('login');
+      } else if (type === 'admin') {
+        document.getElementById('adminModal').classList.add('open');
+        renderAdminTable();
+      } else if (type === 'success') {
+        document.getElementById('successModal').classList.add('open');
+      }
+    }
+    function closeModal(type) {
+      if (type === 'login') document.getElementById('loginModal').classList.remove('open');
+      else if (type === 'admin') document.getElementById('adminModal').classList.remove('open');
+      else if (type === 'success') document.getElementById('successModal').classList.remove('open');
+    }
+
+    // ===== TABS =====
+    function switchTab(tab) {
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+    }
+
+    // ===== AUTH =====
+    async function doLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      if (!id || !pass) { showToast('Please fill all fields', 'error'); return; }
+
+      // Admin hardcoded login
+      if (id === 'yokesh' && pass === 'yokiyoki123') {
+        currentUser = { name: 'Admin', phone: '7845806422' };
+        isAdmin = true;
+        document.getElementById('adminBtn').style.display = '';
+        closeModal('login');
+        showToast('✓ Logged in as Admin', 'success');
+        renderAdminTable();
+        return;
+      }
+
+      try {
+        // Search users collection by phone or email
+        const byPhone = query(collection(db, 'users'), where('phone', '==', id), where('pass', '==', pass));
+        const byEmail = query(collection(db, 'users'), where('email', '==', id), where('pass', '==', pass));
+        const [snapPhone, snapEmail] = await Promise.all([getDocs(byPhone), getDocs(byEmail)]);
+        const found = !snapPhone.empty ? snapPhone.docs[0] : !snapEmail.empty ? snapEmail.docs[0] : null;
+        if (found) {
+          currentUser = found.data();
+          closeModal('login');
+          showToast(`✓ Welcome back, ${currentUser.name}!`, 'success');
+        } else {
+          showToast('Invalid credentials', 'error');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Firebase error: ' + err.message, 'error');
+      }
+    }
+
+    async function doRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value;
+      if (!name || !phone || !pass) { showToast('Please fill all required fields', 'error'); return; }
+
+      try {
+        // Check if phone already exists
+        const exists = await getDocs(query(collection(db, 'users'), where('phone', '==', phone)));
+        if (!exists.empty) { showToast('Phone already registered', 'error'); return; }
+        await addDoc(collection(db, 'users'), { name, phone, email, pass, created_at: new Date().toISOString() });
+        currentUser = { name, phone, email };
+        closeModal('login');
+        showToast(`✓ Account created! Welcome, ${name}!`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Firebase error: ' + err.message, 'error');
+      }
+    }
+
+    // ===== BOOKING STEPS =====
+    let currentStep = 1;
+    function goStep(n) {
+      // Validation
+      if (n > 1) {
+        const c = document.getElementById('console').value;
+        const p = document.getElementById('players').value;
+        const d = document.getElementById('duration').value;
+        if (!c || !p || !d) { showToast('Please fill Console, Players and Duration', 'error'); return; }
+      }
+      if (n > 2) {
+        const dt = document.getElementById('bookDate').value;
+        if (!dt) { showToast('Please select a date', 'error'); return; }
+        if (!selectedSlot) { showToast('Please select a time slot', 'error'); return; }
+      }
+      if (n > 3) {
+        const nm = document.getElementById('userName').value.trim();
+        const ph = document.getElementById('userPhone').value.trim();
+        if (!nm) { showToast('Please enter your name', 'error'); return; }
+        if (!validatePhone(ph)) { return; } // Toast handled in validatePhone
+      }
+      currentStep = n;
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById(`step${i}`);
+        if (i === n) {
+          el.classList.remove('hidden');
+          el.style.animation = 'fadeIn 0.5s ease forwards';
+        } else {
+          el.classList.add('hidden');
+        }
+
+        const tabEl = document.getElementById(`stepEl${i}`);
+        tabEl.classList.toggle('active', i === n);
+        tabEl.classList.toggle('done', i < n);
+      }
+
+      // Auto-scroll to top of booking section
+      const bookingSection = document.getElementById('book-slot');
+      if (bookingSection) {
+        bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (n === 4) buildSummary();
+
+      // When entering Step 2 (slot picker), always reload bookings from DB
+      // so newly booked slots are immediately locked for everyone
+      if (n === 2) {
+        loadInitialData().then(() => {
+          const date = document.getElementById('bookDate').value;
+          const console_ = document.getElementById('console').value;
+          if (date && console_) generateSlots();
+        });
+      }
+    }
+
+    function validatePhone(phone) {
+      const phEl = document.getElementById('userPhone');
+      const clean = phone.replace(/\D/g, '');
+      if (clean.length !== 10) {
+        phEl.classList.add('invalid-input');
+        showToast('Please enter a valid 10-digit phone number', 'error');
+        return false;
+      }
+      phEl.classList.remove('invalid-input');
+      return true;
+    }
+
+    function selectConsole(val, el) {
+      document.querySelectorAll('.console-card-select').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('console').value = val;
+      updatePricing();
+    }
+
+    function onDurationChange() {
+      updatePricing();
+      if (currentStep === 2) generateSlots(); // Regenerate if user goes back
+    }
+
+    // ===== PRICING =====
+    function updatePricing() {
+      const p = parseInt(document.getElementById('players').value) || 0;
+      const d = parseInt(document.getElementById('duration').value) || 0;
+      if (!p || !d) { document.getElementById('costDisplay').value = 'Select options above'; return; }
+      const rate = p === 1 ? 100 : p === 2 ? 90 : 80;
+      const total = rate * p * d;
+      document.getElementById('costDisplay').value = `₹${total} total (₹${rate} × ${p} player${p > 1 ? 's' : ''} × ${d} hr)`;
+    }
+
+    // ===== SLOTS =====
+    function getBookedSlots(console_, date) {
+      return []; // Hardcoded demo slots removed, now using DB bookings only
+    }
+    function generateSlots() {
+      const date = document.getElementById('bookDate').value;
+      const console_ = document.getElementById('console').value;
+      const duration = parseInt(document.getElementById('duration').value) || 1;
+
+      const gridMorning = document.getElementById('slotGridMorning');
+      const gridAfternoon = document.getElementById('slotGridAfternoon');
+      const gridEvening = document.getElementById('slotGridEvening');
+      const noSlotsMsg = document.getElementById('noSlotsMsg');
+
+      if (!date || !console_) {
+        [gridMorning, gridAfternoon, gridEvening].forEach(g => g.innerHTML = '');
+        noSlotsMsg.classList.remove('hidden');
+        noSlotsMsg.textContent = 'Please select a date first.';
+        return;
+      }
+
+      // Build booked-hour set as 24h integers — strictly per-console & per-date
+      const bookedHours = new Set();
+      bookings.forEach(b => {
+        const bDate = b.date ? String(b.date).split('T')[0] : '';
+        // Only add hours for THIS exact console on THIS exact date
+        if (b.console === console_ && bDate === date && b.status !== 'cancelled') {
+          const parts = b.time ? b.time.split(' ') : [];
+          if (parts.length === 2) {
+            let h = parseInt(parts[0].split(':')[0]);
+            if (parts[1] === 'PM' && h !== 12) h += 12;
+            if (parts[1] === 'AM' && h === 12) h = 0;
+            for (let i = 0; i < Number(b.duration); i++) bookedHours.add(h + i);
+          }
+        }
+      });
+
+      [gridMorning, gridAfternoon, gridEvening].forEach(g => g.innerHTML = '');
+      noSlotsMsg.classList.add('hidden');
+      selectedSlot = null;
+      let totalSlotsAvailable = 0;
+
+      for (let h = 11; h <= 22; h++) {
+        if (h + duration > 23) break;
+        // Single consistent 12h label generator
+        const ap = h < 12 ? 'AM' : 'PM';
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        const slotLabel = `${String(h12).padStart(2, '0')}:00 ${ap}`;
+
+        // A slot is blocked if ANY hour in its window is taken on this console
+        let isBlocked = false;
+        for (let i = 0; i < duration; i++) {
+          if (bookedHours.has(h + i)) { isBlocked = true; break; }
+        }
+
+        const div = document.createElement('div');
+        div.className = 'slot-btn' + (isBlocked ? ' booked' : '');
+        div.textContent = slotLabel;
+        div.dataset.hour = h;
+
+        if (!isBlocked) {
+          div.onclick = () => {
+            document.querySelectorAll('.slot-btn.selected').forEach(b => b.classList.remove('selected'));
+            // Highlight full range as selected
+            for (let i = 0; i < duration; i++) {
+              const selEl = document.querySelector(`.slot-btn[data-hour="${h + i}"]`);
+              if (selEl) selEl.classList.add('selected');
+            }
+            selectedSlot = slotLabel;
+          };
+
+          div.onmouseenter = () => highlightSlotRange(h, duration, true);
+          div.onmouseleave = () => highlightSlotRange(h, duration, false);
+          totalSlotsAvailable++;
+        }
+
+        // Categorization
+        if (h < 15) gridMorning.appendChild(div);
+        else if (h < 19) gridAfternoon.appendChild(div);
+        else gridEvening.appendChild(div);
+      }
+
+      if (totalSlotsAvailable === 0) {
+        noSlotsMsg.classList.remove('hidden');
+        noSlotsMsg.textContent = `No ${duration}-hour gaps available for this date.`;
+      }
+
+      // Hide empty categories
+      [gridMorning, gridAfternoon, gridEvening].forEach(g => {
+        g.parentElement.classList.toggle('hidden', g.children.length === 0);
+      });
+    }
+
+    function highlightSlotRange(startH, dur, active) {
+      for (let i = 0; i < dur; i++) {
+        const el = document.querySelector(`.slot-btn[data-hour="${startH + i}"]`);
+        if (el) el.classList.toggle('in-range', active);
+      }
+    }
+
+    // ===== SUMMARY =====
+    function buildSummary() {
+      const console_ = document.getElementById('console').value;
+      const players = document.getElementById('players').value;
+      const duration = document.getElementById('duration').value;
+      const date = document.getElementById('bookDate').value;
+      const name = document.getElementById('userName').value;
+      const phone = document.getElementById('userPhone').value;
+      const rate = parseInt(players) === 1 ? 100 : parseInt(players) === 2 ? 90 : 80;
+      const total = rate * parseInt(players) * parseInt(duration);
+      const consoleNames = { PS4_1: 'PS4 – Station 01', PS5_1: 'PS5 – Station 02', PS5_2: 'PS5 – Station 03' };
+      document.getElementById('bookingSummary').innerHTML = `
+    <div class="summary-row"><span class="summary-label">Console</span><span class="summary-value">${consoleNames[console_]}</span></div>
+    <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value">${date}</span></div>
+    <div class="summary-row"><span class="summary-label">Time</span><span class="summary-value">${selectedSlot}</span></div>
+    <div class="summary-row"><span class="summary-label">Duration</span><span class="summary-value">${duration} Hour(s)</span></div>
+    <div class="summary-row"><span class="summary-label">Players</span><span class="summary-value">${players}</span></div>
+    <div class="summary-row"><span class="summary-label">Name</span><span class="summary-value">${name}</span></div>
+    <div class="summary-row"><span class="summary-label">Phone</span><span class="summary-value">${phone}</span></div>
+    <div class="summary-row" style="border-top:2px solid var(--border); margin-top:10px;"><span class="summary-label">TOTAL AMOUNT</span><span class="summary-value">₹${total}</span></div>
+  `;
+      // Update QR amount display too
+      const qrAmt = document.getElementById('qrAmountDisplay');
+      if (qrAmt) qrAmt.textContent = `₹${total}`;
+    }
+
+    function selectPay(type) {
+      selectedPayMethod = type;
+      document.getElementById('payOnline').classList.toggle('selected', type === 'online');
+      document.getElementById('payShop').classList.toggle('selected', type === 'shop');
+      document.getElementById('upiSection').classList.toggle('hidden', type === 'shop');
+    }
+
+    // ===== CONFIRM BOOKING =====
+    async function confirmBooking() {
+      const console_ = document.getElementById('console').value;
+      const players = parseInt(document.getElementById('players').value);
+      const duration = parseInt(document.getElementById('duration').value);
+      const date = document.getElementById('bookDate').value;
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const rate = players === 1 ? 100 : players === 2 ? 90 : 80;
+      const total = rate * players * duration;
+      const id = 'BK' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 5).toUpperCase();
+      const consoleNames = { PS4_1: 'PS4 – Station 01', PS5_1: 'PS5 – Station 02', PS5_2: 'PS5 – Station 03' };
+      const booking = { id, name, phone, email, console: console_, date, time: selectedSlot, duration, players, amount: total, payment: selectedPayMethod, status: selectedPayMethod === 'shop' ? 'pending' : 'confirmed' };
+
+      try {
+        console.log('📤 Saving booking to Firebase:', booking);
+        const docRef = await addDoc(collection(db, 'bookings'), {
+          ...booking,
+          created_at: new Date().toISOString()
+        });
+        booking._firestoreId = docRef.id;
+        lastBooking = booking;
+        bookings.unshift(booking);
+        loadInitialData(); // Refresh list
+
+        // Build confirm message
+        document.getElementById('confirmDetails').innerHTML = `
+            <strong style="color:var(--accent1)">Booking ID: ${id}</strong><br>
+            Console: ${consoleNames[console_]}<br>
+            Date: ${date} at ${selectedSlot}<br>
+            Duration: ${duration} Hour(s) | Players: ${players}<br>
+            Total: <strong style="color:var(--accent1)">&#x20B9;${total}</strong><br>
+            Payment Status: <strong style="color:var(--accent1)">${selectedPayMethod === 'online' ? '&#x2705; Paid Online' : '&#x1F552; Pay at Shop'}</strong>
+          `;
+        openModal('success');
+        // Reset form
+        goStep(1);
+        document.getElementById('console').value = '';
+        document.getElementById('players').value = '';
+        document.getElementById('duration').value = '';
+        document.getElementById('bookDate').value = '';
+        document.getElementById('userName').value = '';
+        document.getElementById('userPhone').value = '';
+        document.getElementById('userEmail').value = '';
+        selectedSlot = null;
+        updatePricing();
+        showToast(`&#x2713; Booking ${id} confirmed!`, 'success');
+      } catch (err) {
+        console.error('Firebase booking error:', err);
+        showToast('Firebase error: Could not save booking – ' + err.message, 'error');
+      }
+    }
+
+    function sendWhatsAppConfirmation() {
+      if (!lastBooking) return;
+      const b = lastBooking;
+      const consoleNames = { PS4_1: 'PS4 – Station 01', PS5_1: 'PS5 – Station 02', PS5_2: 'PS5 – Station 03' };
+      const msg = `🎮 *Booking Confirmed!* 🎮
+
+*ID:* ${b.id}
+*Console:* ${consoleNames[b.console]}
+*Date:* ${b.date}
+*Time:* ${b.time}
+*Duration:* ${b.duration} Hour(s)
+*Total:* ₹${b.amount}
+
+Thank you for booking with *THE ENGINEER'S CAFE*! See you soon. 🏆`;
+
+      const encodedMsg = encodeURIComponent(msg);
+      // Clean phone number (remove spaces, +, etc.)
+      const cleanPhone = b.phone.replace(/\D/g, '');
+      const waUrl = `https://wa.me/91${cleanPhone}?text=${encodedMsg}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // ===== ADMIN =====
+    function toggleAdmin() { openModal('admin'); }
+    function renderAdminTable() {
+      const today = getTodayStr();
+      const todayBookings = bookings.filter(b => b.date === today);
+      const revenue = bookings.filter(b => b.status === 'confirmed').reduce((s, b) => s + b.amount, 0);
+      const active = bookings.filter(b => b.status === 'confirmed' && b.date === today).length;
+      document.getElementById('statTotal').textContent = bookings.length;
+      document.getElementById('statToday').textContent = todayBookings.length;
+      document.getElementById('statRevenue').textContent = '₹' + revenue;
+      document.getElementById('statActive').textContent = active;
+      const tbody = document.getElementById('bookingsBody');
+      if (bookings.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:24px">No bookings yet.</td></tr>';
+        return;
+      }
+      const consoleNames = { PS4_1: 'PS4-01', PS5_1: 'PS5-02', PS5_2: 'PS5-03' };
+      tbody.innerHTML = bookings.map((b, i) => `
+    <tr>
+      <td style="color:var(--accent1);font-family:var(--font-mono)">${b.id}</td>
+      <td>${b.name}</td>
+      <td>${consoleNames[b.console] || b.console}</td>
+      <td>${b.date}</td>
+      <td>${b.time}</td>
+      <td>${b.duration}hr</td>
+      <td>${b.players}P</td>
+      <td style="color:var(--accent3)">₹${b.amount}</td>
+      <td>${b.payment === 'online' ? '💳 Online' : '🏪 Shop'}</td>
+      <td><span class="status-pill ${b.status === 'confirmed' ? 'pill-confirmed' : b.status === 'pending' ? 'pill-pending' : 'pill-cancelled'}">${b.status.toUpperCase()}</span></td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap">
+        ${b.status !== 'cancelled' ? `<button class="btn btn-sm btn-danger" onclick="cancelBooking(${i})">Cancel</button>` : ''}
+        ${b.status === 'pending' ? `<button class="btn btn-sm btn-success" onclick="confirmAdminBooking(${i})">Confirm</button>` : ''}
+      </td>
+    </tr>
+  `).join('');
+    }
+    async function cancelBooking(i) {
+      const booking = bookings[i];
+      try {
+        const firestoreId = booking._firestoreId || booking.db_id;
+        await updateDoc(doc(db, 'bookings', firestoreId), { status: 'cancelled' });
+        loadInitialData();
+        showToast('Booking cancelled', 'error');
+      } catch (err) { console.error(err); showToast('Firebase update failed: ' + err.message, 'error'); }
+    }
+    async function confirmAdminBooking(i) {
+      const booking = bookings[i];
+      try {
+        const firestoreId = booking._firestoreId || booking.db_id;
+        await updateDoc(doc(db, 'bookings', firestoreId), { status: 'confirmed' });
+        loadInitialData();
+        showToast('Booking confirmed', 'success');
+      } catch (err) { console.error(err); showToast('Firebase update failed: ' + err.message, 'error'); }
+    }
+
+    // ===== LIVE STATUS =====
+    function updateLiveStatus() {
+      const today = getTodayStr();
+      const now = new Date();
+      const nowHour = now.getHours();
+      const consoles = ['PS4_1', 'PS5_1', 'PS5_2'];
+      const ids = ['ps4', 'ps5_1', 'ps5_2'];
+      consoles.forEach((c, i) => {
+        const active = bookings.find(b => b.console === c && b.date === today && b.status === 'confirmed' && isSlotActive(b.time, b.duration, nowHour));
+        const liveEl = document.getElementById(`live_${ids[i]}`);
+        const barEl = document.getElementById(`bar_${ids[i]}`);
+        if (active) {
+          liveEl.textContent = `● Occupied – ${active.players} player${active.players > 1 ? 's' : ''}`;
+          liveEl.className = 'console-live-status status-occupied';
+          barEl.style.width = (active.players / 4 * 100) + '%';
+        } else {
+          liveEl.textContent = '● Available';
+          liveEl.className = 'console-live-status status-available';
+          barEl.style.width = '0%';
+        }
+      });
+    }
+    function isSlotActive(slotTime, duration, nowHour) {
+      const [time, ampm] = slotTime.split(' ');
+      let h = parseInt(time.split(':')[0]);
+      if (ampm === 'PM' && h !== 12) h += 12;
+      if (ampm === 'AM' && h === 12) h = 0;
+      return nowHour >= h && nowHour < h + duration;
+    }
+
+    // ===== LIVE CLOCK =====
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    // ===== TOAST =====
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span>${type === 'success' ? '✓' : '✗'}</span>${msg}`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(100%)'; setTimeout(() => toast.remove(), 300); }, 3500);
+    }
+
+    // ===== SET MIN DATE & GENERATE CARDS =====
+    function setMinDate() {
+      const today = new Date();
+      const container = document.getElementById('dateCardsContainer');
+      container.innerHTML = '';
+
+      for (let i = 0; i < 14; i++) {
+        const d = new Date();
+        d.setDate(today.getDate() + i);
+        const iso = d.toISOString().split('T')[0];
+        const dayName = d.toLocaleDateString('en-IN', { weekday: 'short' });
+        const dayNum = d.getDate();
+        const monthName = d.toLocaleDateString('en-IN', { month: 'short' });
+
+        const card = document.createElement('div');
+        card.className = 'date-card' + (i === 0 ? ' selected' : '');
+        card.innerHTML = `
+          <span class="day-name">${dayName}</span>
+          <span class="day-num">${dayNum}</span>
+          <span class="month-name">${monthName}</span>
+        `;
+
+        card.onclick = () => {
+          document.querySelectorAll('.date-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          document.getElementById('bookDate').value = iso;
+          generateSlots();
+        };
+
+        container.appendChild(card);
+        if (i === 0) document.getElementById('bookDate').value = iso;
+      }
+      generateSlots();
+    }
+
+    // ===== SLIDESHOW =====
+    let currentSlide = 0;
+    let slideInterval = null;
+    const SLIDE_DELAY = 4000;
+
+    function initSlideshow() {
+      const track = document.getElementById('slideshowTrack');
+      const dotsContainer = document.getElementById('slideDots');
+      const totalEl = document.getElementById('slideTotalNum');
+      if (!track) return;
+      const slides = track.querySelectorAll('.slide');
+      const total = slides.length;
+      if (totalEl) totalEl.textContent = total;
+      // Create dots
+      dotsContainer.innerHTML = '';
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goSlide(i);
+        dotsContainer.appendChild(dot);
+      });
+      slides[0].classList.add('active');
+      startAutoSlide();
+    }
+
+    function goSlide(n) {
+      const track = document.getElementById('slideshowTrack');
+      if (!track) return;
+      const slides = track.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.slide-dot');
+      const total = slides.length;
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (n + total) % total;
+      slides[currentSlide].classList.add('active');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      const cur = document.getElementById('slideCurrentNum');
+      if (cur) cur.textContent = currentSlide + 1;
+    }
+
+    function moveSlide(dir) {
+      resetAutoSlide();
+      goSlide(currentSlide + dir);
+    }
+
+    function startAutoSlide() {
+      slideInterval = setInterval(() => goSlide(currentSlide + 1), SLIDE_DELAY);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(slideInterval);
+      startAutoSlide();
+    }
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+    document.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) moveSlide(diff > 0 ? 1 : -1);
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+      if (e.key === 'ArrowRight') moveSlide(1);
+    });
+
+    // Init on load
+    document.addEventListener('DOMContentLoaded', initSlideshow);
+    setTimeout(initSlideshow, 100);
+
+
+    setMinDate();
+    updateLiveStatus();
+    updateClock();
+    setInterval(updateClock, 1000);
+    setInterval(updateLiveStatus, 30000);
+
+    // ================================================================
+    // Expose functions to window so HTML onclick="..." attributes work
+    // (required because this script uses type="module" which has its
+    //  own scope — inline handlers cannot see module-scoped functions
+    //  unless explicitly attached to window)
+    // ================================================================
+    window.goTo = goTo;
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.switchTab = switchTab;
+    window.doLogin = doLogin;
+    window.doRegister = doRegister;
+    window.toggleTheme = toggleTheme;
+    window.toggleAdmin = toggleAdmin;
+    window.goStep = goStep;
+    window.selectConsole = selectConsole;
+    window.onDurationChange = onDurationChange;
+    window.generateSlots = generateSlots;
+    window.buildSummary = buildSummary;
+    window.selectPay = selectPay;
+    window.confirmBooking = confirmBooking;
+    window.sendWhatsAppConfirmation = sendWhatsAppConfirmation;
+    window.cancelBooking = cancelBooking;
+    window.confirmAdminBooking = confirmAdminBooking;
+    window.moveSlide = moveSlide;
+  </script>
+</body>
+
+</html>
